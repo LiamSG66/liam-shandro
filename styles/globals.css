@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+html { scroll-behavior: smooth; }
+body { background-color: var(--bg); color: var(--fg); }
+a { @apply text-soft/90 transition-colors; }
+a:hover { @apply text-white; }
+
+:root {
+  --bg: #0A0A0A;
+  --fg: #EAEAEA;
+}
+
+.container-narrow { @apply max-w-3xl mx-auto px-4; }
+.container-wide { @apply max-w-6xl mx-auto px-4; }
+
+/* Glass cards */
+.glass { @apply bg-glass backdrop-blur-md border border-glass; }
+
+/* Buttons */
+.btn { @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200; }
+.btn-primary { @apply text-white px-5 py-3 shadow-glow bg-accent-gradient; }
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-secondary { @apply px-5 py-3 border border-glass text-soft/90; background: rgba(255,255,255,0.02); }
+.btn-secondary:hover { @apply text-white shadow-glow; }
+
+/* Section spacing */
+.section { @apply py-16 md:py-24; }
+
+/* Simple fade-in utility */
+.fade-in { @apply animate-fadeIn; }
+
+/* Prose override for dark */
+.prose :where(h1,h2,h3,h4) { @apply text-white; }
+.prose :where(p,li) { @apply text-soft/90; }
