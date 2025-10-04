@@ -10,7 +10,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const { meta, contentHtml } = await getPostBySlug(`${params?.slug}.md`);
+  const { meta, contentHtml } = await getPostBySlug(String(params?.slug || ''));
   return { props: { meta, contentHtml } };
 };
 

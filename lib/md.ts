@@ -19,14 +19,15 @@ export async function getPostSlugs() {
 }
 
 export async function getPostBySlug(slug: string) {
-  const fullPath = path.join(blogDir, slug);
+  const fileName = slug.endsWith('.md') ? slug : `${slug}.md`;
+  const fullPath = path.join(blogDir, fileName);
   const file = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(file);
   const processed = await remark().use(html).process(content);
   const contentHtml = processed.toString();
   return {
     meta: {
-      slug: slug.replace(/\\.md$/, ''),
+      slug: path.basename(fileName, '.md'),
       title: data.title || 'Untitled',
       description: data.description || '',
       date: data.date || new Date().toISOString(),
