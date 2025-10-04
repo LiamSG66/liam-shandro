@@ -46,7 +46,7 @@ export default function Home() {
             Join the #1 community for learning how to sell AI — or work 1:1 with me to scale your pipeline.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center fade-in" style={{ animationDelay: '140ms' }}>
-            <a href={SKOOL_URL} className="btn btn-primary animate-pulseGlow">Join AI Sales Academy</a>
+            <a href="/asa" className="btn btn-primary animate-pulseGlow">Join AI Sales Academy</a>
             <a href={CALENDLY_URL} className="btn btn-secondary">Book 1:1 Coaching</a>
           </div>
         </div>

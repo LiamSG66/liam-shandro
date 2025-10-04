@@ -20,7 +20,7 @@ a:hover { @apply text-white; }
 .glass { @apply bg-glass backdrop-blur-md border border-glass; }
 
 /* Buttons */
-.btn { @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200; }
+.btn { @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 transform active:scale-95; }
 .btn-primary { @apply text-white px-5 py-3 shadow-glow bg-accent-gradient; }
 .btn-primary:hover { filter: brightness(1.05); }
 .btn-secondary { @apply px-5 py-3 border border-glass text-soft/90; background: rgba(255,255,255,0.02); }
@@ -35,3 +35,13 @@ a:hover { @apply text-white; }
 /* Prose override for dark */
 .prose :where(h1,h2,h3,h4) { @apply text-white; }
 .prose :where(p,li) { @apply text-soft/90; }
+
+/* Phase 1: Typography upgrade */
+h1, h2, h3, .display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.2px; }
+h1 { line-height: 1.1; }
+h2 { line-height: 1.15; }
+h3 { line-height: 1.2; }
+
+/* Metallic divider and edge-lit cards */
+.divider { @apply h-px w-full my-4; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); }
+.edge { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }

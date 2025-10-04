@@ -38,6 +38,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </footer>
+
+      {/* Sticky mobile CTA: Join ASA */}
+      <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
+        <a
+          href="https://www.skool.com/asa/join"
+          className="glass rounded-full px-6 py-3 text-sm font-semibold text-white shadow-glow"
+        >
+          Join AI Sales Academy
+        </a>
+      </div>
     </div>
   );
 }
